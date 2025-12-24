@@ -1,5 +1,6 @@
 import { Table, Column, Model, DataType, PrimaryKey, AutoIncrement, CreatedAt, UpdatedAt, ForeignKey, BelongsTo } from 'sequelize-typescript';
 import { Category } from './category.model';
+import { Subcategory } from './subcategory.model';
 import { Brand } from './brand.model';
 import { Supplier } from './supplier.model';
 
@@ -25,6 +26,13 @@ export class Product extends Model<Product> {
 
   @BelongsTo(() => Category)
   category: Category;
+
+  @ForeignKey(() => Subcategory)
+  @Column({ field: 'sub_category_id', type: DataType.BIGINT, allowNull: true })
+  subCategoryId: number;
+
+  @BelongsTo(() => Subcategory)
+  subCategory: Subcategory;
 
   @ForeignKey(() => Brand)
   @Column({ field: 'brand_id', type: DataType.BIGINT, allowNull: true })
@@ -52,8 +60,8 @@ export class Product extends Model<Product> {
   @Column({ field: 'barcode', type: DataType.STRING(50), allowNull: true, unique: true })
   barcode: string;
 
-  @Column({ field: 'image_url', type: DataType.TEXT, allowNull: true })
-  imageUrl: string;
+  @Column({ field: 'reorder_point', type: DataType.DECIMAL(10, 2), allowNull: true })
+  reorderPoint: number;
 
   @CreatedAt
   @Column({ field: 'created_at' })

@@ -17,6 +17,10 @@ export class UpdateProductDto {
 
   @IsOptional()
   @IsNumber()
+  subCategoryId?: number;
+
+  @IsOptional()
+  @IsNumber()
   brandId?: number;
 
   @IsOptional()
@@ -40,4 +44,8 @@ export class UpdateProductDto {
   @IsOptional()
   @IsString()
   imageUrl?: string;
+
+  @IsOptional()
+  @IsDecimal({ decimal_digits: '0,2' })
+  reorderPoint?: number;
 }

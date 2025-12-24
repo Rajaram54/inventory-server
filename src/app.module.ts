@@ -13,7 +13,12 @@ import { SuppliersModule } from "./suppliers/suppliers.module";
 import { WarehousesModule } from "./warehouses/warehouses.module";
 import { ProductsModule } from "./products/products.module";
 import { CustomersModule } from "./customers/customers.module";
+import { SubcategoriesModule } from "./subcategories/subcategories.module";
+import { PurchaseOrdersModule } from "./purchase-orders/purchase-orders.module";
+import { InventoryModule } from "./inventory/inventory.module";
+import { SharedModule } from "./shared/shared.module";
 import { DatabaseModule } from "./database.module";
+import { AttributesModule } from "./attributes/attributes.module";
 
 @Module({
     imports: [
@@ -30,10 +35,15 @@ import { DatabaseModule } from "./database.module";
         UserModule,
         BrandsModule,
         CategoriesModule,
+        SubcategoriesModule,
         SuppliersModule,
         WarehousesModule,
         ProductsModule,
         CustomersModule,
+        PurchaseOrdersModule,
+        InventoryModule,
+        SharedModule,
+        AttributesModule,
     ],
     controllers: [AppController],
     providers: [Appservice],

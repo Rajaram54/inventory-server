@@ -73,13 +73,14 @@ BEGIN
         product_id BIGSERIAL PRIMARY KEY,
         name VARCHAR(150) NOT NULL,
         category_id BIGINT REFERENCES inventory.categories(category_id) ON DELETE SET NULL,
+        sub_category_id BIGINT REFERENCES inventory.sub_categories(sub_category_id) ON DELETE SET NULL,
         brand_id BIGINT REFERENCES inventory.brands(brand_id) ON DELETE SET NULL,
         supplier_id BIGINT REFERENCES inventory.suppliers(supplier_id) ON DELETE SET NULL,
         description TEXT,
         price NUMERIC(10,2) NOT NULL,
         sku VARCHAR(50) UNIQUE,
         barcode VARCHAR(50) UNIQUE,
-        image_url TEXT,
+        reorder_point NUMERIC,
         created_at TIMESTAMPTZ DEFAULT NOW(),
         updated_at TIMESTAMPTZ DEFAULT NOW()
     );
@@ -215,6 +216,18 @@ CREATE TABLE IF NOT EXISTS inventory.product_batches (
 );
 END $$;
 
+DO $$
+BEGIN
+CREATE TABLE IF NOT EXISTS inventory.sub_categories (
+    sub_category_id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    category_id BIGINT REFERENCES inventory.categories(category_id) ON DELETE SET NULL,
+    description VARCHAR(255),
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+END $$;
+
 -- ================================
 -- Add unique constraint to categories table
 -- ================================
@@ -222,14 +235,22 @@ DO $$
 BEGIN
     -- Check if the unique constraint already exists
     IF NOT EXISTS (
-        SELECT 1 FROM information_schema.table_constraints 
-        WHERE constraint_name = 'categories_category_name_key' 
-        AND table_schema = 'inventory' 
+        SELECT 1 FROM information_schema.table_constraints
+        WHERE constraint_name = 'categories_category_name_key'
+        AND table_schema = 'inventory'
         AND table_name = 'categories'
     ) THEN
         -- Add unique constraint to category_name column
         ALTER TABLE inventory.categories ADD CONSTRAINT categories_category_name_key UNIQUE (category_name);
     END IF;
+END $$;
+
+-- ================================
+-- Add gst_number column to suppliers if not exists
+-- ================================
+DO $$
+BEGIN
+    ALTER TABLE inventory.suppliers ADD COLUMN IF NOT EXISTS gst_number TEXT;
 END $$;
 
 -- ================================

@@ -1,4 +1,5 @@
-import { Table, Column, Model, DataType, PrimaryKey, AutoIncrement, CreatedAt, UpdatedAt } from 'sequelize-typescript';
+import { Table, Column, Model, DataType, PrimaryKey, AutoIncrement, CreatedAt, UpdatedAt, HasMany } from 'sequelize-typescript';
+import { Subcategory } from './subcategory.model';
 
 @Table({
   tableName: 'categories',
@@ -18,6 +19,9 @@ export class Category extends Model<Category> {
 
   @Column({ field: 'description', type: DataType.TEXT, allowNull: true })
   description: string;
+
+  @HasMany(() => Subcategory)
+  subcategories: Subcategory[];
 
   @CreatedAt
   @Column({ field: 'created_at' })

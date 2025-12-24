@@ -17,6 +17,10 @@ export class CreateProductDto {
 
   @IsOptional()
   @IsNumber()
+  subCategoryId?: number;
+
+  @IsOptional()
+  @IsNumber()
   brandId?: number;
 
   @IsOptional()
@@ -38,6 +42,6 @@ export class CreateProductDto {
   barcode?: string;
 
   @IsOptional()
-  @IsString()
-  imageUrl?: string;
+  @IsDecimal({ decimal_digits: '0,2' })
+  reorderPoint?: number;
 }

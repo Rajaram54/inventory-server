@@ -25,6 +25,9 @@ export class Supplier extends Model<Supplier> {
   @Column({ field: 'address', type: DataType.TEXT, allowNull: true })
   address: string;
 
+  @Column({ field: 'gst_number', type: DataType.TEXT, allowNull: true })
+  gstNumber: string;
+
   @CreatedAt
   @Column({ field: 'created_at' })
   createdAt: Date;

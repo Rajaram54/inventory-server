@@ -19,4 +19,8 @@ export class UpdateSupplierDto {
   @IsOptional()
   @IsString()
   address?: string;
+
+  @IsOptional()
+  @IsString()
+  gstNumber?: string;
 }

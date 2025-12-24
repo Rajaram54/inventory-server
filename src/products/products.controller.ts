@@ -3,7 +3,7 @@ import {
   Get,
   Post,
   Body,
-  Patch,
+  Put,
   Param,
   Delete,
   ParseIntPipe,
@@ -23,6 +23,11 @@ export class ProductsController {
     return this.productsService.create(createProductDto);
   }
 
+  @Get('autocomplete')
+  autocomplete(@Query('query') query: string) {
+    return this.productsService.autocomplete(query);
+  }
+
   @Get()
   findAll(@Query() paginationDto: PaginationDto) {
     return this.productsService.findAll(paginationDto);
@@ -33,7 +38,7 @@ export class ProductsController {
     return this.productsService.findOne(id);
   }
 
-  @Patch(':id')
+  @Put(':id')
   update(
     @Param('id', ParseIntPipe) id: number,
     @Body() updateProductDto: UpdateProductDto,
